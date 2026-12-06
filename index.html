@@ -1,94 +1,70 @@
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Football Break - Inscriptions | Siotime</title>
 
   <style>
     /* =========================================================
        VARIABLES
     ========================================================= */
-
     :root {
-      --black: #0b0b0d;
-      --dark: #17181c;
-      --red: #176b48;
-      --green: #16833d;
+      --bg: #090d0b;
+      --card: #151c18;
       --gold: #d4a83f;
-
-      --background: #f3f4f6;
-      --card: #ffffff;
-      --border: #e1e3e7;
-      --muted: #70747c;
-
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-      --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.12);
+      --gold-soft: #e6c36f;
+      --green: #1d9a61;
+      --green-soft: #5bd995;
+      --text: #f5f7f5;
+      --text-soft: #d0d9d2;
+      --muted: #aab4ad;
+      --border: rgba(212, 168, 63, 0.22);
+      --line: rgba(255, 255, 255, 0.09);
     }
 
+    * { box-sizing: border-box; }
 
-    /* =========================================================
-       RESET
-    ========================================================= */
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      color: #18191c;
-      background:
-        radial-gradient(
-          circle at top,
-          rgba(22, 105, 70, 0.07),
-          transparent 35%
-        ),
-        var(--background);
+      color: var(--text);
       text-align: center;
+      background:
+        radial-gradient(ellipse at 50% -12%, rgba(29, 154, 97, 0.22), transparent 42%),
+        radial-gradient(ellipse at 100% 30%, rgba(212, 168, 63, 0.07), transparent 35%),
+        var(--bg);
+      background-attachment: fixed;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
 
     /* =========================================================
        RESEAUX SOCIAUX
     ========================================================= */
-
     .social-bar {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 18px;
-
       padding: 11px;
-
-      background: linear-gradient(
-        135deg,
-        #050505,
-        #191a1e
-      );
-
-      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.18);
+      background: rgba(5, 8, 7, 0.94);
+      border-bottom: 1px solid var(--border);
     }
 
     .social-bar a {
       display: flex;
       align-items: center;
       justify-content: center;
-
       width: 40px;
       height: 40px;
-
       border-radius: 50%;
-
-      transition: 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .social-bar a:hover {
@@ -102,37 +78,32 @@
       object-fit: contain;
     }
 
-
     /* =========================================================
        TITRE
     ========================================================= */
-
     h1 {
-      margin: 30px 15px 8px;
-
-      color: var(--black);
-
-      font-size: clamp(26px, 4vw, 40px);
+      margin: 42px 15px 8px;
+      color: #fff;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 900;
       line-height: 1.15;
-      letter-spacing: -0.7px;
+      letter-spacing: -1.2px;
+      text-transform: uppercase;
+      text-shadow: 0 5px 25px rgba(0, 0, 0, 0.35);
     }
 
     .subtitle {
       max-width: 750px;
       margin: 0 auto;
-
       padding: 0 15px;
-
-      color: var(--muted);
+      color: #b7c1ba;
       font-size: 16px;
       line-height: 1.5;
     }
 
-
     /* =========================================================
        COMPTEUR
     ========================================================= */
-
     .timer-container {
       max-width: 700px;
       margin: 24px auto 30px;
@@ -141,20 +112,15 @@
 
     .timer-box {
       padding: 20px;
-
-      background: rgba(255, 255, 255, 0.96);
-
-      border: 1px solid var(--border);
+      background: linear-gradient(145deg, #18231d, #101612);
+      border: 1px solid rgba(212, 168, 63, 0.32);
       border-radius: 18px;
-
-      box-shadow: var(--shadow);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
     }
 
     .timer-title {
       margin-bottom: 8px;
-
-      color: #55585e;
-
+      color: #d5ded8;
       font-size: 14px;
       font-weight: 800;
       text-transform: uppercase;
@@ -162,191 +128,159 @@
     }
 
     .timer {
-      color: var(--red);
-
+      color: #e2bd62;
       font-size: clamp(22px, 4vw, 30px);
       font-weight: 900;
-
       font-variant-numeric: tabular-nums;
     }
 
-    .timer.open {
-      color: var(--green);
-    }
-
+    .timer.open { color: var(--green-soft); }
 
     /* =========================================================
        SECTION EQUIPES
     ========================================================= */
-
     .section-title {
       margin: 35px 10px 10px;
-
-      color: var(--black);
-
+      color: #fff;
       font-size: clamp(23px, 3vw, 30px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .teams {
       display: grid;
-
-      grid-template-columns:
-        repeat(auto-fit, minmax(150px, 1fr));
-
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 15px;
-
       max-width: 1200px;
-
       margin: 20px auto 45px;
       padding: 0 15px;
     }
 
-
-
-    .club-crest { width: 76px; height: 76px; display:flex; align-items:center; justify-content:center; margin: 0 auto 8px; }
-    .club-crest img { width:100%; height:100%; object-fit:contain; }
-    .crest-fallback { width:68px; height:68px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:#f0f2f4; border:1px solid #d9dde2; color:#20242a; font-size:18px; font-weight:900; }
-    .recap-crest { width:34px; height:34px; margin:0; flex:0 0 34px; }
-    .recap-crest .crest-fallback { width:30px; height:30px; font-size:10px; }
-
     /* =========================================================
        CARTE EQUIPE
     ========================================================= */
-
     .team {
       position: relative;
-
       display: flex;
       flex-direction: column;
       align-items: center;
-
-      min-height: 205px;
-
-      padding: 16px 10px 14px;
-
-      background: var(--card);
-
-      border: 1px solid var(--border);
-      border-radius: 17px;
-
-      cursor: pointer;
-
-      box-shadow: var(--shadow);
-
-      transition:
-        transform 0.18s ease,
-        box-shadow 0.18s ease,
-        border-color 0.18s ease,
-        opacity 0.18s ease;
+      min-height: 215px;
+      padding: 18px 12px 15px;
+      background: linear-gradient(160deg, #1a241e, #111713);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      cursor: default;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    .team:not(.taken):hover {
-      transform: translateY(-5px);
+    .team.available { cursor: pointer; }
 
-      border-color: rgba(215, 25, 32, 0.4);
-
-      box-shadow: var(--shadow-hover);
+    .team.available:hover,
+    .team.available:focus-visible {
+      transform: translateY(-6px);
+      border-color: rgba(212, 168, 63, 0.72);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4);
     }
 
-    .team img {
-      width: 78px;
-      height: 78px;
+    .club-crest {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 86px;
+      height: 86px;
+      padding: 7px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+    }
 
-      margin: 3px auto 10px;
-
+    .club-crest img {
+      width: 100%;
+      height: 100%;
       object-fit: contain;
+    }
+
+    .crest-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #e9eee9;
+      color: #18231d;
+      font-size: 18px;
+      font-weight: 900;
     }
 
     .team-name {
       display: flex;
       align-items: center;
       justify-content: center;
-
       min-height: 40px;
-
       margin: 0;
-
-      color: #22242a;
-
-      font-size: 14px;
-      font-weight: 700;
+      color: #f4f7f4;
+      font-size: 13px;
+      font-weight: 800;
       line-height: 1.2;
     }
 
     .price {
-      margin-top: auto !important;
-      margin-bottom: 5px !important;
-
+      margin: auto 0 5px;
       padding: 6px 13px;
-
-      color: var(--green);
-
-      background: #eef9f1;
-
-      border: 1px solid #d3eedb;
+      color: #f0ca70;
+      background: rgba(212, 168, 63, 0.12);
+      border: 1px solid rgba(212, 168, 63, 0.38);
       border-radius: 999px;
-
       font-size: 15px;
       font-weight: 900;
     }
 
     .status {
       min-height: 18px;
-
       margin-top: 5px;
-
-      color: #777b82;
-
+      color: var(--muted);
       font-size: 11px;
       font-weight: 800;
-
       text-transform: uppercase;
       letter-spacing: 0.35px;
     }
 
+    .team.available .status { color: var(--green-soft); }
 
-    /* =========================================================
-       EQUIPE PRISE
-    ========================================================= */
-
+    /* Equipe prise */
     .team.taken {
-      cursor: default;
-
-      opacity: 0.55;
-
-      background: #e7e8eb;
-
-      border-color: #d0d2d6;
-
-      filter: grayscale(0.45);
+      opacity: 0.43;
+      background: #101411;
+      filter: grayscale(1);
     }
 
     .team.taken .price {
-      color: #5d6066;
-
-      background: #f1f1f2;
-
-      border-color: #d6d7da;
+      color: #aeb4af;
+      background: #252b27;
+      border-color: #3a423c;
     }
-
-    .team.taken .status {
-      color: #55585e;
-    }
-
 
     /* =========================================================
        RECAP
     ========================================================= */
-
     .recap-container {
       max-width: 850px;
-
       margin: 40px auto;
       padding: 0 15px 10px;
     }
 
     .recap-container h2 {
       margin-bottom: 18px;
+      color: #fff;
+    }
+
+    .recap-count {
+      color: var(--gold-soft);
+      font-weight: 800;
     }
 
     .recap {
@@ -360,351 +294,249 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-
       min-height: 55px;
-
       padding: 8px 14px;
-
-      background: #ffffff;
-
-      border: 1px solid var(--border);
+      color: #f0f3f0;
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 12px;
-
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
     }
 
-    .recap-item img {
-      width: 38px;
-      height: 38px;
-
-      object-fit: contain;
+    .recap-crest {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      margin: 0;
+      padding: 3px;
+      border-radius: 8px;
     }
+
+    .recap-crest .crest-fallback {
+      width: 28px;
+      height: 28px;
+      font-size: 10px;
+    }
+
+    .recap-item strong { overflow-wrap: anywhere; }
 
     .recap-team {
-      color: #666a71;
-
+      color: #b7c1ba;
       font-size: 13px;
     }
 
     .empty-recap {
+      grid-column: 1 / -1;
       padding: 20px;
-
-      color: var(--muted);
-
-      background: #ffffff;
-
-      border: 1px solid var(--border);
+      color: #f0f3f0;
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 12px;
     }
-
 
     /* =========================================================
        SECTION BREAK
     ========================================================= */
-
     .content-section {
       max-width: 850px;
-
       margin: 40px auto;
       padding: 25px;
-
-      background: #ffffff;
-
+      color: #e8eee9;
+      background: linear-gradient(150deg, #18221c, #101612);
       border: 1px solid var(--border);
       border-radius: 18px;
-
-      box-shadow: var(--shadow);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
 
     .content-section h2 {
       margin-top: 0;
       margin-bottom: 18px;
-    }
-
-    .break-image {
-      display: block;
-
-      width: 100%;
-      max-width: 760px;
-
-      margin: 15px auto 25px;
-
-      border-radius: 14px;
-
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+      color: #fff;
     }
 
     .content-section h3 {
       margin-top: 25px;
+      color: var(--gold-soft);
+    }
+
+    .content-section p,
+    .content-section ol {
+      color: var(--text-soft);
+      line-height: 1.7;
     }
 
     .content-section ol {
       margin: 10px 25px 0;
       padding-left: 20px;
-
       text-align: left;
-
-      line-height: 1.7;
     }
 
-    .content-section p {
-      line-height: 1.6;
-    }
-
-
-    /* =========================================================
-       TOP CARTE
-    ========================================================= */
-
-    .top-card-image {
+    .break-image {
       display: block;
-
       width: 100%;
-      max-width: 320px;
-
-      margin: 20px auto;
-
-      border-radius: 13px;
-
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      max-width: 820px;
+      max-height: 620px;
+      margin: 15px auto 25px;
+      object-fit: contain;
+      background: #080b09;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
-
-    .top-card-name {
-      font-size: 17px;
-    }
-
 
     /* =========================================================
        MODALE INSCRIPTION
     ========================================================= */
-
     .modal {
       position: fixed;
       z-index: 1000;
-
       inset: 0;
-
       display: none;
-
       align-items: center;
       justify-content: center;
-
       padding: 15px;
-
-      background: rgba(0, 0, 0, 0.72);
-
+      background: rgba(0, 0, 0, 0.75);
       backdrop-filter: blur(4px);
     }
 
     .modal-content {
       width: 100%;
       max-width: 430px;
-
       padding: 26px;
-
-      background: #ffffff;
-
-      border-radius: 20px;
-
+      color: var(--text);
       text-align: left;
-
-      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
-
+      background: linear-gradient(150deg, #18221c, #101612);
+      border: 1px solid rgba(212, 168, 63, 0.35);
+      border-radius: 20px;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.5);
       animation: modalIn 0.18s ease-out;
     }
 
     @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px) scale(0.98);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .modal-content h2 {
       margin: 0 0 16px;
-
       text-align: center;
     }
 
     .selected-team {
       margin-bottom: 20px;
       padding: 13px;
-
-      background: #f5f5f6;
-
+      color: #f0ca70;
+      background: rgba(212, 168, 63, 0.1);
+      border: 1px solid rgba(212, 168, 63, 0.3);
       border-radius: 12px;
-
       text-align: center;
-
       font-weight: 900;
     }
 
     .modal-content label {
       display: block;
-
-      margin-top: 12px;
-      margin-bottom: 6px;
-
+      margin: 12px 0 6px;
       font-weight: 800;
     }
 
     .modal-content input,
     .modal-content select {
       width: 100%;
-
       padding: 12px;
-
-      background: #ffffff;
-
-      border: 1px solid #cfd1d5;
+      color: var(--text);
+      background: #0c110e;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 10px;
-
       outline: none;
-
       font-size: 16px;
-
-      transition: 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .modal-content input:focus,
     .modal-content select:focus {
-      border-color: var(--red);
-
-      box-shadow:
-        0 0 0 3px rgba(215, 25, 32, 0.1);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 168, 63, 0.18);
     }
 
     .modal-buttons {
       display: flex;
       gap: 10px;
-
-      margin-top: 20px;
+      margin-top: 22px;
     }
 
     .modal-buttons button {
       flex: 1;
-
       padding: 13px;
-
       border: none;
       border-radius: 10px;
-
       cursor: pointer;
-
       font-size: 15px;
       font-weight: 900;
     }
 
     .cancel-btn {
-      background: #e5e6e8;
+      color: var(--text);
+      background: #2a322d;
     }
 
-    .cancel-btn:hover {
-      background: #dcdde0;
-    }
+    .cancel-btn:hover { background: #343d37; }
 
     .confirm-btn {
-      color: #ffffff;
-
-      background: linear-gradient(
-        135deg,
-        #111216,
-        #292a2f
-      );
+      color: #1a1405;
+      background: linear-gradient(135deg, #e6c36f, #d4a83f);
     }
 
-    .confirm-btn:hover {
-      opacity: 0.92;
-    }
+    .confirm-btn:hover { opacity: 0.92; }
 
     .confirm-btn:disabled {
       cursor: wait;
       opacity: 0.6;
     }
 
-
     /* =========================================================
        MESSAGE
     ========================================================= */
-
     .message {
       position: fixed;
       z-index: 2000;
-
       top: 20px;
       left: 50%;
-
       display: none;
-
       width: min(92%, 520px);
-
       padding: 14px 20px;
-
       transform: translateX(-50%);
-
-      color: #ffffff;
-
+      color: #fff;
       background: #111216;
-
+      border: 1px solid rgba(212, 168, 63, 0.4);
       border-radius: 12px;
-
       font-weight: 800;
-
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
-
 
     /* =========================================================
        FOOTER
     ========================================================= */
-
     .footer {
       margin: 40px 0 25px;
-
-      color: #70737a;
-
+      color: #87948b;
       font-size: 13px;
     }
-
 
     /* =========================================================
        MOBILE
     ========================================================= */
-
     @media (max-width: 700px) {
-
-      h1 {
-        margin-top: 25px;
-      }
+      h1 { margin-top: 30px; }
 
       .teams {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
-
         padding: 0 10px;
       }
 
-      .team {
-        min-height: 190px;
-      }
+      .team { min-height: 195px; }
 
-      .team img {
-        width: 68px;
-        height: 68px;
-      }
-
-      .team-name {
-        font-size: 13px;
-      }
-
-      .price {
-        font-size: 14px;
-      }
+      .club-crest { width: 78px; height: 78px; }
 
       .content-section {
         margin: 30px 12px;
@@ -716,1379 +548,596 @@
         margin-right: 5px;
       }
 
-      .recap-item {
-        font-size: 13px;
-      }
+      .recap-item { font-size: 13px; }
     }
 
-
     @media (max-width: 380px) {
-
-      .teams {
-        gap: 8px;
-      }
+      .teams { gap: 8px; }
 
       .team {
-        min-height: 180px;
+        min-height: 185px;
         padding-left: 7px;
         padding-right: 7px;
       }
-
-      .team img {
-        width: 62px;
-        height: 62px;
-      }
     }
 
-    /* =========================================================
-       SIO TIME FOOTBALL — IDENTITE VISUELLE RENFORCEE
-       ========================================================= */
-    :root {
-      --black: #080b0a;
-      --dark: #111815;
-      --red: #d4a83f;
-      --green: #1d9a61;
-      --gold: #d4a83f;
-      --background: #090d0b;
-      --card: #151c18;
-      --border: rgba(212, 168, 63, 0.22);
-      --muted: #aab4ad;
-      --shadow: 0 10px 28px rgba(0,0,0,.24);
-      --shadow-hover: 0 16px 34px rgba(0,0,0,.38);
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
     }
-
-    body {
-      color: #f5f7f5;
-      background:
-        radial-gradient(ellipse at 50% -12%, rgba(29,154,97,.22), transparent 42%),
-        radial-gradient(ellipse at 100% 30%, rgba(212,168,63,.07), transparent 35%),
-        #090d0b;
-    }
-
-    .social-bar {
-      background: rgba(5,8,7,.94);
-      border-bottom: 1px solid rgba(212,168,63,.22);
-    }
-
-    h1 {
-      margin-top: 42px;
-      color: #fff;
-      font-size: clamp(30px, 5vw, 48px);
-      font-weight: 900;
-      letter-spacing: -1.2px;
-      text-transform: uppercase;
-      text-shadow: 0 5px 25px rgba(0,0,0,.35);
-    }
-
-    .subtitle {
-      color: #b7c1ba;
-      font-size: 16px;
-    }
-
-    .timer-box {
-      background: linear-gradient(145deg, #18231d, #101612);
-      border: 1px solid rgba(212,168,63,.32);
-      box-shadow: 0 14px 36px rgba(0,0,0,.3);
-    }
-
-    .timer-title { color: #d5ded8; }
-    .timer { color: #e2bd62; }
-    .timer.open { color: #5bd995; }
-
-    .section-title {
-      color: #fff;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      font-weight: 900;
-    }
-
-    .team {
-      min-height: 215px;
-      padding: 18px 12px 15px;
-      background: linear-gradient(160deg, #1a241e, #111713);
-      border: 1px solid rgba(255,255,255,.09);
-      border-radius: 18px;
-      box-shadow: 0 8px 24px rgba(0,0,0,.22);
-    }
-
-    .team:not(.taken):hover {
-      transform: translateY(-6px);
-      border-color: rgba(212,168,63,.72);
-      box-shadow: 0 16px 34px rgba(0,0,0,.4);
-    }
-
-    .club-crest {
-      width: 86px;
-      height: 86px;
-      padding: 7px;
-      margin-bottom: 10px;
-      border-radius: 16px;
-      background: rgba(255,255,255,.96);
-      box-shadow: 0 5px 16px rgba(0,0,0,.2);
-    }
-
-    .club-crest img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .crest-fallback {
-      width: 68px;
-      height: 68px;
-      background: #e9eee9;
-      color: #18231d;
-      border: 0;
-    }
-
-    .team-name {
-      color: #f4f7f4;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .price {
-      color: #f0ca70;
-      background: rgba(212,168,63,.12);
-      border: 1px solid rgba(212,168,63,.38);
-    }
-
-    .status { color: #aab6ae; }
-
-    .team.taken {
-      opacity: .43;
-      background: #101411;
-      filter: grayscale(1);
-    }
-
-    .team.taken .price {
-      color: #aeb4af;
-      background: #252b27;
-      border-color: #3a423c;
-    }
-
-    .recap-container h2,
-    .content-section h2 {
-      color: #fff;
-    }
-
-    .recap-item,
-    .empty-recap {
-      color: #f0f3f0;
-      background: #151c18;
-      border-color: rgba(255,255,255,.09);
-      box-shadow: 0 5px 16px rgba(0,0,0,.18);
-    }
-
-    .recap-team { color: #b7c1ba; }
-
-    .content-section {
-      color: #e8eee9;
-      background: linear-gradient(150deg, #18221c, #101612);
-      border: 1px solid rgba(212,168,63,.22);
-      box-shadow: 0 14px 36px rgba(0,0,0,.28);
-    }
-
-    .content-section h3 { color: #e6c36f; }
-    .content-section p,
-    .content-section ol { color: #d0d9d2; }
-
-    .break-image {
-      width: 100%;
-      max-width: 820px;
-      max-height: 620px;
-      object-fit: contain;
-      background: #080b09;
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 16px;
-      box-shadow: 0 12px 32px rgba(0,0,0,.35);
-    }
-
-    .modal-content {
-      color: #202420;
-    }
-
-    .footer { color: #87948b; }
-
-    @media (max-width: 700px) {
-      h1 { margin-top: 30px; }
-      .team { min-height: 195px; }
-      .club-crest { width: 78px; height: 78px; }
-    }
-
   </style>
-
 </head>
 
 <body>
 
-  <!-- =======================================================
-       RESEAUX SOCIAUX
-  ======================================================== -->
-
+  <!-- RESEAUX SOCIAUX -->
   <div class="social-bar">
-
-<a
-  href="https://www.youtube.com/@SioTime"
-  target="_blank"
-  title="YouTube Siotime"
->
-  <img
-    src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg"
-    alt="YouTube"
-  >
-</a>
-
-<a
-  href="https://www.instagram.com/siotime.cards/"
-  target="_blank"
-  title="Instagram Siotime"
->
-  <img
-    src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
-    alt="Instagram"
-  >
-</a>
-
-<a
-  href="https://x.com/Siotimecards"
-  target="_blank"
-  title="X Siotime"
->
-  <img
-    src="https://upload.wikimedia.org/wikipedia/commons/5/53/X_logo_2023_original.svg"
-    alt="X"
-  >
-</a>
-
+    <a href="https://www.youtube.com/@SioTime" target="_blank" rel="noopener" title="YouTube Siotime">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube">
+    </a>
+    <a href="https://www.instagram.com/siotime.cards/" target="_blank" rel="noopener" title="Instagram Siotime">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+    </a>
+    <a href="https://x.com/Siotimecards" target="_blank" rel="noopener" title="X Siotime">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/X_logo_2023_original.svg" alt="X">
+    </a>
   </div>
 
-  <!-- =======================================================
-       TITRE
-  ======================================================== -->
+  <!-- TITRE (rempli depuis les REGLAGES du script) -->
+  <h1 id="pageTitle"></h1>
+  <div class="subtitle" id="pageSubtitle"></div>
 
-  <h1>
-    ⚽ Inscriptions Football Break Siotime
-  </h1>
-
-  <div class="subtitle">
-    Choisis ton équipe et réserve ton spot pour le Break.
-  </div>
-
-  <!-- =======================================================
-       COMPTEUR
-  ======================================================== -->
-
+  <!-- COMPTEUR -->
   <div class="timer-container">
-
-<div class="timer-box">
-
-  <div class="timer-title">
-    ⏳ Ouverture des inscriptions
+    <div class="timer-box">
+      <div class="timer-title">⏳ Ouverture des inscriptions</div>
+      <div class="timer" id="openingTimer">Chargement...</div>
+    </div>
   </div>
 
-  <div
-    class="timer"
-    id="openingTimer"
-  ></div>
+  <!-- EQUIPES -->
+  <h2 class="section-title">⚽ Choisis ton club</h2>
+  <div class="teams" id="teams"></div>
 
-</div>
-
-  </div>
-
-  <!-- =======================================================
-       EQUIPES
-  ======================================================== -->
-
-  <h2 class="section-title">
-    ⚽ Choisis ton club
-  </h2>
-
-  <div
-    class="teams"
-    id="teams"
-  ></div>
-
-  <!-- =======================================================
-       RECAP
-  ======================================================== -->
-
+  <!-- RECAP -->
   <div class="recap-container">
-
-<h2>
-  ✅ Récap des inscrits
-</h2>
-
-<div
-  class="recap"
-  id="recap"
->
-  <div class="empty-recap">
-    Chargement...
-  </div>
-</div>
-
+    <h2>✅ Récap des inscrits <span class="recap-count" id="recapCount"></span></h2>
+    <div class="recap" id="recap">
+      <div class="empty-recap">Chargement...</div>
+    </div>
   </div>
 
-  <!-- =======================================================
-       SECTION BREAK
-  ======================================================== -->
-
+  <!-- SECTION BREAK -->
   <div class="content-section">
+    <h2>📦 Le Break en détail</h2>
 
-<h2>
-  📦 Le Break en détail
-</h2>
+    <img class="break-image" id="breakImage" alt="Break Siotime">
 
-<img
-  class="break-image"
-  src="Break.png"
-  alt="Break Siotime"
->
+    <h3>🧾 Règlement du Break Siotime</h3>
 
-<h3>
-  🧾 Règlement du Break Siotime
-</h3>
+    <ol>
+      <li>Chaque participant réserve un ou plusieurs spots correspondant aux clubs de football proposés.</li>
+      <li>Les ouvertures et éventuels tirages au sort sont effectués en direct sur YouTube.</li>
+      <li>Toutes les cartes ouvertes pour une équipe sont envoyées au participant qui la possède.</li>
+      <li>Si une carte multi-joueurs apparaît, elle est attribuée par tirage au sort en live.</li>
+      <li>Toutes les cartes sont envoyées sous protection (sleeves, toploader, enveloppe bulle).</li>
+      <li>Les envois sont suivis et sécurisés.</li>
+      <li>Aucun remboursement n’est possible une fois le break commencé.</li>
+      <li>Siotime s’engage à la transparence totale lors du live et à une ambiance conviviale.</li>
+    </ol>
 
-<ol>
-
-  <li>
-    Chaque participant réserve un ou plusieurs spots correspondant aux clubs de football proposés.
-  </li>
-
-  <li>
-    Les ouvertures et éventuels tirages au sort sont effectués en direct sur YouTube.
-  </li>
-
-  <li>
-    Toutes les cartes ouvertes pour une équipe sont envoyées au participant qui la possède.
-  </li>
-
-  <li>
-    Si une carte multi-joueurs apparaît, elle est attribuée par tirage au sort en live.
-  </li>
-
-  <li>
-    Toutes les cartes sont envoyées sous protection (sleeves, toploader, enveloppe bulle).
-  </li>
-
-  <li>
-    Les envois sont suivis et sécurisés.
-  </li>
-
-  <li>
-    Aucun remboursement n’est possible une fois le break commencé.
-  </li>
-
-  <li>
-    Siotime s’engage à la transparence totale lors du live et à une ambiance conviviale.
-  </li>
-
-</ol>
-
-<p>
-  🔴 Retrouvez-nous en direct sur
-  <strong>YouTube : Siotime</strong>
-  <br>
-
-  📸 Suivez nos actus sur Instagram & X pour les prochains breaks !
-</p>
-
+    <p>
+      🔴 Retrouvez-nous en direct sur <strong>YouTube : Siotime</strong><br>
+      📸 Suivez nos actus sur Instagram &amp; X pour les prochains breaks !
+    </p>
   </div>
 
-<!-- =======================================================
-       MODALE INSCRIPTION
-  ======================================================== -->
+  <!-- MODALE INSCRIPTION -->
+  <div class="modal" id="inscriptionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <h2 id="modalTitle">📝 Inscription</h2>
 
-  <div
-    class="modal"
-    id="inscriptionModal"
-  >
+      <div class="selected-team" id="selectedTeam"></div>
 
-<div class="modal-content">
+      <label for="pseudo">Pseudo</label>
+      <input type="text" id="pseudo" placeholder="Ton pseudo" autocomplete="off" maxlength="60">
 
-  <h2>
-    📝 Inscription
-  </h2>
+      <label for="social">Réseau social</label>
+      <select id="social">
+        <option value="">Choisir...</option>
+        <option value="X">X</option>
+        <option value="Instagram">Instagram</option>
+        <option value="YouTube">YouTube</option>
+      </select>
 
-  <div
-    class="selected-team"
-    id="selectedTeam"
-  ></div>
-
-
-  <label for="pseudo">
-    Pseudo
-  </label>
-
-  <input
-    type="text"
-    id="pseudo"
-    placeholder="Ton pseudo"
-    autocomplete="off"
-  >
-
-
-  <label for="social">
-    Réseau social
-  </label>
-
-  <select id="social">
-
-    <option value="">
-      Choisir...
-    </option>
-
-    <option value="X">
-      X
-    </option>
-
-    <option value="Instagram">
-      Instagram
-    </option>
-
-    <option value="YouTube">
-      YouTube
-    </option>
-
-  </select>
-
-
-  <div class="modal-buttons">
-
-    <button
-      type="button"
-      class="cancel-btn"
-      onclick="closeModal()"
-    >
-      Annuler
-    </button>
-
-    <button
-      type="button"
-      class="confirm-btn"
-      id="confirmButton"
-      onclick="confirmInscription()"
-    >
-      Confirmer
-    </button>
-
+      <div class="modal-buttons">
+        <button type="button" class="cancel-btn" id="cancelButton">Annuler</button>
+        <button type="button" class="confirm-btn" id="confirmButton">Confirmer</button>
+      </div>
+    </div>
   </div>
 
-</div>
+  <!-- MESSAGE -->
+  <div class="message" id="message" role="status" aria-live="polite"></div>
 
-  </div>
+  <!-- FOOTER -->
+  <div class="footer">© 2026 Siotime – Passion &amp; Breaks Football ⚡</div>
 
-  <!-- =======================================================
-       MESSAGE
-  ======================================================== -->
-
-  <div
-    class="message"
-    id="message"
-  ></div>
-
-  <!-- =======================================================
-       FOOTER
-  ======================================================== -->
-
-  <div class="footer">
-    © 2026 Siotime – Passion & Breaks Football ⚡
-  </div>
-
-  <!-- =======================================================
-       JAVASCRIPT
-  ======================================================== -->
 
   <script>
+    /* =========================================================================
+       ██████  REGLAGES : TOUT CE QUE TU MODIFIES A CHAQUE BREAK EST ICI  ██████
+       Le reste du fichier et le script Google ne changent jamais.
+    ========================================================================= */
 
-    /* =========================================================
-       CONFIGURATION
-    ========================================================= */
+    // URL /exec de ton déploiement Apps Script (ne change pas tant que tu publies
+    // une "nouvelle version" du même déploiement).
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbzjMniJn_iWnDCsxVQu9Vc5Ul29wUtUptB0MjEcNdQqzDlOmzIQRA0fClP7xh_Dw6sD/exec";
 
-    const ENDPOINT = https://script.google.com/macros/s/AKfycbzjMniJn_iWnDCsxVQu9Vc5Ul29wUtUptB0MjEcNdQqzDlOmzIQRA0fClP7xh_Dw6sD/exec";
+    // Identifiant UNIQUE de ce break. Change-le à chaque nouveau break :
+    // les inscrits de chaque break restent séparés dans le tableur.
+    // Uniquement lettres, chiffres, tirets. Exemple : "football-2026-12-06"
+    const BREAK_ID = "football-2026-12-06";
 
+    // Date d'ouverture, heure de Paris : "AAAA-MM-JJTHH:MM:SS+01:00" en hiver, "+02:00" en été.
+    const OPENING_DATE = new Date("2026-12-06T20:00:00+01:00");
 
-    /* =========================================================
-       DATE UNIQUE DU BREAK
-       
-       ⚠️ C'est la seule date à modifier.
-       
-       JavaScript compte les mois de 0 à 11 :
-       0 = janvier
-       7 = août
-       8 = septembre
-    ========================================================= */
+    const TITLE    = "⚽ Inscriptions Football Break Siotime";
+    const SUBTITLE = "Choisis ton équipe et réserve ton spot pour le Break.";
+    const IMAGE    = "Break.png";   // nom du fichier dans GitHub, ou URL complète. "" = pas d'image
 
-    const openingDate =
-      new Date(2026, 11, 6, 20, 0, 0); // Modifie cette date/heure pour chaque ouverture
+    // Les clubs : name = nom exact, price = prix en €, logo = crest(numéro) ou "" (initiales).
+    // Pour changer un prix : modifie le chiffre. Pour retirer un club : supprime sa ligne.
+    // Pour en ajouter : copie une ligne. Mets "initials" si tu veux choisir les lettres.
+    const TEAMS = [
+      { name: "AC Milan",                 price: 30, logo: crest(98) },
+      { name: "Arsenal FC",               price: 35, logo: crest(57) },
+      { name: "AS Monaco",                price: 15, logo: crest(548) },
+      { name: "Atlético de Madrid",       price: 20, logo: crest(78) },
+      { name: "Bayer 04 Leverkusen",      price: 20, logo: crest(3),    initials: "B04" },
+      { name: "Borussia Dortmund",        price: 30, logo: crest(4) },
+      { name: "Chelsea FC",               price: 35, logo: crest(61) },
+      { name: "Club Brugge",              price: 15, logo: crest(569) },
+      { name: "Crystal Palace",           price: 15, logo: crest(354) },
+      { name: "F.C. Copenhagen",          price: 15, logo: crest(1903), initials: "FCK" },
+      { name: "FC Barcelona",             price: 50, logo: crest(81) },
+      { name: "FC Bayern München",        price: 40, logo: crest(5) },
+      { name: "FC Internazionale Milano", price: 15, logo: crest(108),  initials: "INT" },
+      { name: "FC Kairat Almaty",         price: 15, logo: "" },
+      { name: "FC Salzburg",              price: 15, logo: crest(191) },
+      { name: "FC Shakhtar Donetsk",      price: 15, logo: "" },
+      { name: "FK Crvena Zvezda",         price: 15, logo: "" },
+      { name: "Galatasaray A.Ş.",         price: 15, logo: "" },
+      { name: "GNK Dinamo Zagreb",        price: 15, logo: "" },
+      { name: "Juventus",                 price: 35, logo: crest(109) },
+      { name: "Liverpool FC",             price: 20, logo: crest(64) },
+      { name: "Manchester City",          price: 35, logo: crest(65) },
+      { name: "Manchester United",        price: 20, logo: crest(66) },
+      { name: "Paris Saint-Germain",      price: 50, logo: crest(524),  initials: "PSG" },
+      { name: "RC Strasbourg Alsace",     price: 20, logo: "" },
+      { name: "Real Madrid C.F.",         price: 50, logo: crest(86) },
+      { name: "SC Braga",                 price: 15, logo: crest(561) },
+      { name: "Shamrock Rovers FC",       price: 15, logo: "" },
+      { name: "SSC Napoli",               price: 15, logo: crest(113) },
+      { name: "VfB Stuttgart",            price: 15, logo: crest(10) }
+    ];
 
+    // Logo officiel d'un club via football-data.org (le numéro est dans l'URL du logo).
+    function crest(id) {
+      return "https://crests.football-data.org/" + id + ".png";
+    }
 
-    /* =========================================================
-       EQUIPES Football
-    ========================================================= */
-
-    const teams = [
-      {
-            "name": "AC Milan",
-            "logo": "https://crests.football-data.org/98.png",
-            "initials": "AM",
-            "price": 30
-      },
-      {
-            "name": "Arsenal FC",
-            "logo": "https://crests.football-data.org/57.png",
-            "initials": "AF",
-            "price": 35
-      },
-      {
-            "name": "AS Monaco",
-            "logo": "https://crests.football-data.org/548.png",
-            "initials": "AM",
-            "price": 15
-      },
-      {
-            "name": "Atlético de Madrid",
-            "logo": "https://crests.football-data.org/78.png",
-            "initials": "ADM",
-            "price": 20
-      },
-      {
-            "name": "Bayer 04 Leverkusen",
-            "logo": "https://crests.football-data.org/3.png",
-            "initials": "B0L",
-            "price": 20
-      },
-      {
-            "name": "Borussia Dortmund",
-            "logo": "https://crests.football-data.org/4.png",
-            "initials": "BD",
-            "price": 30
-      },
-      {
-            "name": "Chelsea FC",
-            "logo": "https://crests.football-data.org/61.png",
-            "initials": "CF",
-            "price": 35
-      },
-      {
-            "name": "Club Brugge",
-            "logo": "https://crests.football-data.org/569.png",
-            "initials": "CB",
-            "price": 15
-      },
-      {
-            "name": "Crystal Palace",
-            "logo": "https://crests.football-data.org/354.png",
-            "initials": "CP",
-            "price": 15
-      },
-      {
-            "name": "F.C. Copenhagen",
-            "logo": "https://crests.football-data.org/1903.png",
-            "initials": "FCC",
-            "price": 15
-      },
-      {
-            "name": "FC Barcelona",
-            "logo": "https://crests.football-data.org/81.png",
-            "initials": "FB",
-            "price": 50
-      },
-      {
-            "name": "FC Bayern München",
-            "logo": "https://crests.football-data.org/5.png",
-            "initials": "FBM",
-            "price": 40
-      },
-      {
-            "name": "FC Internazionale Milano",
-            "logo": "https://crests.football-data.org/108.png",
-            "initials": "FIM",
-            "price": 15
-      },
-      {
-            "name": "FC Kairat Almaty",
-            "logo": "",
-            "initials": "FKA",
-            "price": 15
-      },
-      {
-            "name": "FC Salzburg",
-            "logo": "https://crests.football-data.org/191.png",
-            "initials": "FS",
-            "price": 15
-      },
-      {
-            "name": "FC Shakhtar Donetsk",
-            "logo": "",
-            "initials": "FSD",
-            "price": 15
-      },
-      {
-            "name": "FK Crvena Zvezda",
-            "logo": "",
-            "initials": "FCZ",
-            "price": 15
-      },
-      {
-            "name": "Galatasaray A.Ş.",
-            "logo": "",
-            "initials": "GS",
-            "price": 15
-      },
-      {
-            "name": "GNK Dinamo Zagreb",
-            "logo": "",
-            "initials": "GDZ",
-            "price": 15
-      },
-      {
-            "name": "Juventus",
-            "logo": "https://crests.football-data.org/109.png",
-            "initials": "J",
-            "price": 35
-      },
-      {
-            "name": "Liverpool FC",
-            "logo": "https://crests.football-data.org/64.png",
-            "initials": "LF",
-            "price": 20
-      },
-      {
-            "name": "Manchester City",
-            "logo": "https://crests.football-data.org/65.png",
-            "initials": "MC",
-            "price": 35
-      },
-      {
-            "name": "Manchester United",
-            "logo": "https://crests.football-data.org/66.png",
-            "initials": "MU",
-            "price": 20
-      },
-      {
-            "name": "Paris Saint-Germain",
-            "logo": "https://crests.football-data.org/524.png",
-            "initials": "PSG",
-            "price": 50
-      },
-      {
-            "name": "RC Strasbourg Alsace",
-            "logo": "",
-            "initials": "RSA",
-            "price": 20
-      },
-      {
-            "name": "Real Madrid C.F.",
-            "logo": "https://crests.football-data.org/86.png",
-            "initials": "RMC",
-            "price": 50
-      },
-      {
-            "name": "SC Braga",
-            "logo": "https://crests.football-data.org/561.png",
-            "initials": "SB",
-            "price": 15
-      },
-      {
-            "name": "Shamrock Rovers FC",
-            "logo": "",
-            "initials": "SRF",
-            "price": 15
-      },
-      {
-            "name": "SSC Napoli",
-            "logo": "https://crests.football-data.org/113.png",
-            "initials": "SN",
-            "price": 15
-      },
-      {
-            "name": "VfB Stuttgart",
-            "logo": "https://crests.football-data.org/10.png",
-            "initials": "VS",
-            "price": 15
-      }
-];
+    /* =========================================================================
+       FIN DES REGLAGES. Ne modifie rien en dessous.
+    ========================================================================= */
 
 
-    /* =========================================================
-       ELEMENTS HTML
-    ========================================================= */
+    const REFRESH_MS = 5000;
 
-    const teamsDiv =
-      document.getElementById("teams");
-
-    const recapDiv =
-      document.getElementById("recap");
-
-    const openingTimer =
-      document.getElementById("openingTimer");
-
-    const modal =
-      document.getElementById("inscriptionModal");
-
-    const selectedTeamDiv =
-      document.getElementById("selectedTeam");
-
-    const pseudoInput =
-      document.getElementById("pseudo");
-
-    const socialInput =
-      document.getElementById("social");
-
-    const confirmButton =
-      document.getElementById("confirmButton");
-
-    const messageDiv =
-      document.getElementById("message");
+    /* ---------- Elements HTML ---------- */
+    const pageTitle       = document.getElementById("pageTitle");
+    const pageSubtitle    = document.getElementById("pageSubtitle");
+    const breakImage      = document.getElementById("breakImage");
+    const teamsDiv        = document.getElementById("teams");
+    const recapDiv        = document.getElementById("recap");
+    const recapCount      = document.getElementById("recapCount");
+    const openingTimer    = document.getElementById("openingTimer");
+    const modal           = document.getElementById("inscriptionModal");
+    const selectedTeamDiv = document.getElementById("selectedTeam");
+    const pseudoInput     = document.getElementById("pseudo");
+    const socialInput     = document.getElementById("social");
+    const confirmButton   = document.getElementById("confirmButton");
+    const cancelButton    = document.getElementById("cancelButton");
+    const messageDiv      = document.getElementById("message");
 
 
-    /* =========================================================
-       VARIABLES
-    ========================================================= */
+    /* ---------- Outils ---------- */
+    function makeInitials(name) {
+      return String(name).split(/\s+/)
+        .filter(Boolean)
+        .map(function (w) { return w.charAt(0); })
+        .join("")
+        .toUpperCase()
+        .slice(0, 3);
+    }
 
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    const teams = TEAMS.map(function (t) {
+      return {
+        name: t.name,
+        price: t.price,
+        logo: t.logo || "",
+        initials: t.initials || makeInitials(t.name)
+      };
+    });
+
+
+    /* ---------- Etat ---------- */
+    let registrations = [];     // [{pseudo, social, team}]
+    let clockOffset = 0;        // écart entre l'horloge du serveur et celle du visiteur
+    let dataLoaded = false;     // true après une 1re réponse du serveur
+    let loadFailed = false;
+    let isLoading = false;
+    let lastDataKey = null;
     let selectedTeam = null;
     let inscriptionEnCours = false;
+    let wasOpen = null;
 
+    // Heure "serveur" : un téléphone mal réglé n'ouvre ni trop tôt ni trop tard.
+    function now() {
+      return new Date(Date.now() + clockOffset);
+    }
 
-    /* =========================================================
-       AFFICHAGE DES EQUIPES
-    ========================================================= */
+    // Les inscriptions ne sont possibles qu'une fois les spots pris connus (réponse du serveur reçue).
+    function isOpen() {
+      return dataLoaded && now() >= OPENING_DATE;
+    }
 
-    function renderTeams(takenTeams = []) {
+    function takenNames() {
+      return registrations.map(function (r) { return r.team; });
+    }
 
-      teamsDiv.innerHTML = "";
-
-      const inscriptionsOuvertes =
-        new Date() >= openingDate;
-
-
-      teams.forEach(team => {
-
-        const isTaken =
-          takenTeams.includes(team.name);
-
-
-        const div =
-          document.createElement("div");
-
-
-        div.className = "team";
-
-
-        if (isTaken) {
-          div.classList.add("taken");
-        }
-
-
-        let status = "";
-
-
-        if (isTaken) {
-
-          status = "🔒 Spot pris";
-
-        } else if (!inscriptionsOuvertes) {
-
-          status = "⏳ Bientôt disponible";
-
-        } else {
-
-          status = "✓ Disponible";
-
-        }
-
-
-        div.innerHTML = `
-
-          <div class="club-crest" aria-label="${team.name}">
-            ${team.logo ? `<img src="${team.logo}" alt="${team.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
-            <span class="crest-fallback" style="${team.logo ? 'display:none' : 'display:flex'}">${team.initials}</span>
-          </div>
-
-          <p class="team-name">
-            ${team.name}
-          </p>
-
-          <p class="price">
-            ${team.price}€
-          </p>
-
-          <div class="status">
-            ${status}
-          </div>
-
-        `;
-
-
-        if (
-          !isTaken &&
-          inscriptionsOuvertes
-        ) {
-
-          div.addEventListener(
-            "click",
-            () => openModal(team)
-          );
-
-        }
-
-
-        teamsDiv.appendChild(div);
-
-      });
-
+    function crestHtml(team, extraClass) {
+      const cls = "club-crest" + (extraClass ? " " + extraClass : "");
+      const img = team.logo
+        ? '<img src="' + escapeHtml(team.logo) + '" alt="" loading="lazy" ' +
+          'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'
+        : "";
+      const fallbackDisplay = team.logo ? "none" : "flex";
+      return '<div class="' + cls + '">' + img +
+        '<span class="crest-fallback" style="display:' + fallbackDisplay + '">' +
+        escapeHtml(team.initials) + "</span></div>";
     }
 
 
-    /* =========================================================
-       OUVERTURE MODALE
-    ========================================================= */
+    /* ---------- Titre, sous-titre, image ---------- */
+    function applyTexts() {
+      pageTitle.textContent = TITLE;
+      pageSubtitle.textContent = SUBTITLE;
 
-    function openModal(team) {
+      if (IMAGE) {
+        breakImage.setAttribute("src", IMAGE);
+        breakImage.style.display = "block";
+      } else {
+        breakImage.style.display = "none";
+      }
+    }
 
-      if (new Date() < openingDate) {
 
-        showMessage(
-          "⏳ Les inscriptions ne sont pas encore ouvertes."
-        );
+    /* ---------- Affichage des equipes ---------- */
+    function renderTeams() {
+      const taken = takenNames();
+      const open = isOpen();
 
+      teamsDiv.innerHTML = "";
+
+      teams.forEach(function (team) {
+        const isTaken = taken.indexOf(team.name) !== -1;
+        const canBook = open && !isTaken;
+
+        const div = document.createElement("div");
+        div.className = "team" + (isTaken ? " taken" : "") + (canBook ? " available" : "");
+
+        let status;
+        if (isTaken)           status = "🔒 Spot pris";
+        else if (!dataLoaded)  status = loadFailed ? "⚠️ Connexion impossible" : "⏳ Chargement...";
+        else if (!open)        status = "⏳ Bientôt disponible";
+        else                   status = "✓ Disponible";
+
+        div.innerHTML =
+          crestHtml(team) +
+          '<p class="team-name">' + escapeHtml(team.name) + "</p>" +
+          '<p class="price">' + escapeHtml(team.price) + "€</p>" +
+          '<div class="status">' + status + "</div>";
+
+        if (canBook) {
+          div.tabIndex = 0;
+          div.setAttribute("role", "button");
+          div.setAttribute("aria-label", "Réserver " + team.name + " pour " + team.price + " euros");
+          div.addEventListener("click", function () { openModal(team); });
+          div.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openModal(team);
+            }
+          });
+        }
+
+        teamsDiv.appendChild(div);
+      });
+    }
+
+
+    /* ---------- Affichage du recap ---------- */
+    function renderRecap() {
+      recapDiv.innerHTML = "";
+
+      if (!dataLoaded) {
+        recapCount.textContent = "";
+        recapDiv.innerHTML = '<div class="empty-recap">' +
+          (loadFailed ? "⚠️ Impossible de charger le récapitulatif. Actualise la page." : "Chargement...") +
+          "</div>";
         return;
       }
 
+      recapCount.textContent = "(" + registrations.length + "/" + teams.length + ")";
+
+      if (registrations.length === 0) {
+        recapDiv.innerHTML = '<div class="empty-recap">Aucune inscription pour le moment.</div>';
+        return;
+      }
+
+      registrations.forEach(function (entry) {
+        const team = teams.find(function (t) { return t.name === entry.team; }) ||
+          { name: entry.team, logo: "", initials: makeInitials(entry.team) };
+
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML =
+          crestHtml(team, "recap-crest") +
+          "<strong>" + escapeHtml(entry.pseudo) + "</strong>" +
+          '<span class="recap-team">(' + escapeHtml(team.name) + ")</span>";
+
+        recapDiv.appendChild(div);
+      });
+    }
+
+
+    /* ---------- Modale ---------- */
+    function openModal(team) {
+      if (!isOpen()) {
+        showMessage("⏳ Les inscriptions ne sont pas encore ouvertes.");
+        return;
+      }
 
       selectedTeam = team;
-
-
-      selectedTeamDiv.innerHTML = `
-        ⚽ ${team.name}
-        — ${team.price}€
-      `;
-
+      selectedTeamDiv.textContent = "⚽ " + team.name + " — " + team.price + "€";
 
       pseudoInput.value = "";
       socialInput.value = "";
 
-
       modal.style.display = "flex";
-
-
-      setTimeout(() => {
-
-        pseudoInput.focus();
-
-      }, 100);
-
+      setTimeout(function () { pseudoInput.focus(); }, 100);
     }
-
-
-    /* =========================================================
-       FERMETURE MODALE
-    ========================================================= */
 
     function closeModal() {
-
       modal.style.display = "none";
-
       selectedTeam = null;
-
     }
 
+    cancelButton.addEventListener("click", closeModal);
 
-    /* =========================================================
-       FERMER EN CLIQUANT A L'EXTERIEUR
-    ========================================================= */
+    modal.addEventListener("click", function (event) {
+      if (event.target === modal) closeModal();
+    });
 
-    modal.addEventListener(
-      "click",
-      function(event) {
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && modal.style.display === "flex") closeModal();
+    });
 
-        if (event.target === modal) {
-          closeModal();
-        }
-
+    pseudoInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        confirmInscription();
       }
-    );
+    });
+
+    confirmButton.addEventListener("click", confirmInscription);
 
 
-    /* =========================================================
-       VALIDATION INSCRIPTION
-    ========================================================= */
-
+    /* ---------- Validation de l'inscription ---------- */
     async function confirmInscription() {
+      if (inscriptionEnCours || !selectedTeam) return;
 
-      if (inscriptionEnCours) {
-        return;
-      }
-
-
-      if (!selectedTeam) {
-        return;
-      }
-
-
-      const pseudo =
-        pseudoInput.value.trim();
-
-      const social =
-        socialInput.value;
-
-
-      /* -------------------------------------------------------
-         VERIFICATION PSEUDO
-      ------------------------------------------------------- */
+      const team = selectedTeam;
+      const pseudo = pseudoInput.value.trim();
+      const social = socialInput.value;
 
       if (!pseudo) {
-
-        showMessage(
-          "⚠️ Merci d'indiquer ton pseudo."
-        );
-
+        showMessage("⚠️ Merci d'indiquer ton pseudo.");
         pseudoInput.focus();
-
         return;
       }
-
-
-      /* -------------------------------------------------------
-         VERIFICATION RESEAU
-      ------------------------------------------------------- */
 
       if (!social) {
-
-        showMessage(
-          "⚠️ Merci de choisir ton réseau social."
-        );
-
+        showMessage("⚠️ Merci de choisir ton réseau social.");
         socialInput.focus();
-
         return;
       }
 
-
-      /* -------------------------------------------------------
-         VERIFICATION DATE
-      ------------------------------------------------------- */
-
-      if (new Date() < openingDate) {
-
-        showMessage(
-          "⏳ Les inscriptions ne sont pas encore ouvertes."
-        );
-
+      if (!isOpen()) {
+        showMessage("⏳ Les inscriptions ne sont pas encore ouvertes.");
         closeModal();
-
         return;
       }
 
+      const confirmation = confirm(
+        "Confirmer ton inscription ?\n\n" +
+        team.name + "\n" +
+        team.price + "€\n\n" +
+        "Pseudo : " + pseudo + "\n" +
+        "Réseau : " + social
+      );
 
-      /* -------------------------------------------------------
-         CONFIRMATION
-      ------------------------------------------------------- */
-
-      const confirmation =
-        confirm(
-          `Confirmer ton inscription ?\n\n` +
-          `${selectedTeam.name}\n` +
-          `${selectedTeam.price}€\n\n` +
-          `Pseudo : ${pseudo}\n` +
-          `Réseau : ${social}`
-        );
-
-
-      if (!confirmation) {
-        return;
-      }
-
-
-      /* -------------------------------------------------------
-         BLOCAGE PENDANT L'ENVOI
-      ------------------------------------------------------- */
+      if (!confirmation) return;
 
       inscriptionEnCours = true;
-
       confirmButton.disabled = true;
-
-      confirmButton.innerText =
-        "Inscription...";
-
+      confirmButton.textContent = "Inscription...";
 
       try {
-
-        const response =
-          await fetch(
-            ENDPOINT,
-            {
-              method: "POST",
-
-              body: JSON.stringify({
-                pseudo: pseudo,
-                social: social,
-                team: selectedTeam.name
-              })
-            }
-          );
-
-
-        const result =
-          await response.json();
-
-
-        /* -----------------------------------------------------
-           INSCRIPTION VALIDEE
-        ----------------------------------------------------- */
-
-        if (result.status === "ok") {
-
-          closeModal();
-
-          showMessage(
-            `✅ Inscription validée pour ${selectedTeam.name} !`
-          );
-
-          await loadData();
-
-          return;
-        }
-
-
-        /* -----------------------------------------------------
-           EQUIPE DEJA PRISE
-        ----------------------------------------------------- */
-
-        if (result.status === "taken") {
-
-          closeModal();
-
-          showMessage(
-            `⚠️ Désolé, les ${selectedTeam.name} viennent d'être pris.`
-          );
-
-          await loadData();
-
-          return;
-        }
-
-
-        /* -----------------------------------------------------
-           AUTRE ERREUR
-        ----------------------------------------------------- */
-
-        showMessage(
-          "❌ Une erreur est survenue. Merci de réessayer."
-        );
-
-        await loadData();
-
-      } catch (error) {
-
-        console.error(
-          "Erreur inscription :",
-          error
-        );
-
-
-        showMessage(
-          "❌ Impossible de contacter le serveur."
-        );
-
-        await loadData();
-
-      } finally {
-
-        inscriptionEnCours = false;
-
-        confirmButton.disabled = false;
-
-        confirmButton.innerText =
-          "Confirmer";
-
-      }
-
-    }
-
-
-    /* =========================================================
-       CHARGEMENT DES DONNEES
-    ========================================================= */
-
-    async function loadData() {
-
-      try {
-
-        /* -----------------------------------------------------
-           EQUIPES PRISES
-        ----------------------------------------------------- */
-
-        const takenResponse =
-          await fetch(
-            ENDPOINT + "?mode=taken",
-            {
-              cache: "no-store"
-            }
-          );
-
-
-        if (!takenResponse.ok) {
-          throw new Error(
-            "Erreur serveur taken"
-          );
-        }
-
-
-        const takenTeams =
-          await takenResponse.json();
-
-
-        renderTeams(
-          Array.isArray(takenTeams)
-            ? takenTeams
-            : []
-        );
-
-
-        /* -----------------------------------------------------
-           RECAP
-        ----------------------------------------------------- */
-
-        const recapResponse =
-          await fetch(
-            ENDPOINT + "?mode=recap",
-            {
-              cache: "no-store"
-            }
-          );
-
-
-        if (!recapResponse.ok) {
-          throw new Error(
-            "Erreur serveur recap"
-          );
-        }
-
-
-        const recapData =
-          await recapResponse.json();
-
-
-        recapDiv.innerHTML = "";
-
-
-        if (
-          !Array.isArray(recapData) ||
-          recapData.length === 0
-        ) {
-
-          recapDiv.innerHTML = `
-            <div class="empty-recap">
-              Aucune inscription pour le moment.
-            </div>
-          `;
-
-          return;
-        }
-
-
-        recapData.forEach(entry => {
-
-          const team =
-            teams.find(
-              t => t.name === entry.team
-            );
-
-
-          if (!team) {
-            return;
-          }
-
-
-          const div =
-            document.createElement("div");
-
-
-          div.className =
-            "recap-item";
-
-
-          div.innerHTML = `
-
-            <div class="club-crest recap-crest">
-              ${team.logo ? `<img src="${team.logo}" alt="${team.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
-              <span class="crest-fallback" style="${team.logo ? 'display:none' : 'display:flex'}">${team.initials}</span>
-            </div>
-
-            <strong>
-              ${entry.pseudo}
-            </strong>
-
-            <span class="recap-team">
-              (${team.name})
-            </span>
-
-          `;
-
-
-          recapDiv.appendChild(div);
-
+        // Pas de header Content-Type : requête "simple", pas de blocage CORS avec Apps Script.
+        const response = await fetch(ENDPOINT, {
+          method: "POST",
+          body: JSON.stringify({
+            breakId: BREAK_ID,
+            pseudo: pseudo,
+            social: social,
+            team: team.name,
+            price: team.price
+          })
         });
 
+        const result = await response.json();
+
+        if (result.status === "ok") {
+          closeModal();
+          showMessage("✅ Inscription validée pour " + team.name + " !");
+        } else if (result.status === "taken") {
+          closeModal();
+          showMessage("⚠️ Désolé, " + team.name + " vient d'être pris.");
+        } else {
+          console.error("Réponse serveur :", result);
+          showMessage("❌ Une erreur est survenue. Merci de réessayer.");
+        }
+
       } catch (error) {
+        console.error("Erreur inscription :", error);
+        showMessage("❌ Impossible de contacter le serveur.");
 
-        console.error(
-          "Erreur chargement :",
-          error
-        );
-
-
-        recapDiv.innerHTML = `
-          <div class="empty-recap">
-            ⚠️ Impossible de charger le récapitulatif.
-          </div>
-        `;
-
+      } finally {
+        inscriptionEnCours = false;
+        confirmButton.disabled = false;
+        confirmButton.textContent = "Confirmer";
+        lastDataKey = null;          // force le rafraîchissement
+        loadData();
       }
-
     }
 
 
-    /* =========================================================
-       COMPTEUR OUVERTURE
-    ========================================================= */
+    /* ---------- Chargement des inscrits (1 seule requête) ---------- */
+    async function loadData() {
+      if (isLoading) return;
+      isLoading = true;
 
+      try {
+        const url = ENDPOINT + "?mode=state&break=" + encodeURIComponent(BREAK_ID) + "&t=" + Date.now();
+        const response = await fetch(url, { cache: "no-store" });
+
+        if (!response.ok) throw new Error("HTTP " + response.status);
+
+        const data = await response.json();
+
+        if (!data || data.status !== "ok" || !Array.isArray(data.registrations)) {
+          throw new Error((data && data.message) || "Réponse invalide du serveur");
+        }
+
+        if (data.serverTime) {
+          const serverMs = Date.parse(data.serverTime);
+          if (!isNaN(serverMs)) clockOffset = serverMs - Date.now();
+        }
+
+        const firstLoad = !dataLoaded;
+        dataLoaded = true;
+        loadFailed = false;
+
+        const key = JSON.stringify(data.registrations);
+        if (!firstLoad && key === lastDataKey) return;   // rien n'a changé : pas de re-rendu
+        lastDataKey = key;
+
+        registrations = data.registrations;
+        renderTeams();
+        renderRecap();
+        updateTimer();
+
+      } catch (error) {
+        console.error("Erreur chargement :", error);
+
+        if (!dataLoaded) {
+          loadFailed = true;
+          renderTeams();
+          renderRecap();
+          updateTimer();
+        }
+
+      } finally {
+        isLoading = false;
+      }
+    }
+
+
+    /* ---------- Compteur d'ouverture ---------- */
     function updateTimer() {
-
-      const now =
-        new Date();
-
-
-      const diff =
-        openingDate - now;
-
-
-      /* -------------------------------------------------------
-         INSCRIPTIONS OUVERTES
-      ------------------------------------------------------- */
-
-      if (diff <= 0) {
-
-        openingTimer.innerHTML =
-          "🟢 INSCRIPTIONS OUVERTES !";
-
-
-        openingTimer.classList.add(
-          "open"
-        );
-
-
+      if (!dataLoaded) {
+        openingTimer.textContent = loadFailed ? "⚠️ Connexion impossible" : "Chargement...";
         return;
       }
 
+      const diff = OPENING_DATE - now();
+      const open = diff <= 0;
 
-      openingTimer.classList.remove(
-        "open"
-      );
+      // Au moment de l'ouverture, on réactive les cartes sans recharger la page.
+      if (wasOpen !== null && wasOpen !== open) renderTeams();
+      wasOpen = open;
 
+      if (open) {
+        openingTimer.textContent = "🟢 INSCRIPTIONS OUVERTES !";
+        openingTimer.classList.add("open");
+        return;
+      }
 
-      /* -------------------------------------------------------
-         CALCUL TEMPS
-      ------------------------------------------------------- */
+      openingTimer.classList.remove("open");
 
-      const days =
-        Math.floor(
-          diff / (1000 * 60 * 60 * 24)
-        );
+      const days    = Math.floor(diff / 86400000);
+      const hours   = Math.floor(diff / 3600000) % 24;
+      const minutes = Math.floor(diff / 60000) % 60;
+      const seconds = Math.floor(diff / 1000) % 60;
 
-
-      const hours =
-        Math.floor(
-          (diff / (1000 * 60 * 60)) % 24
-        );
-
-
-      const minutes =
-        Math.floor(
-          (diff / (1000 * 60)) % 60
-        );
-
-
-      const seconds =
-        Math.floor(
-          (diff / 1000) % 60
-        );
-
-
-      openingTimer.innerHTML =
-        `🔥 Ouverture dans ` +
-        `${days}j ` +
-        `${String(hours).padStart(2, "0")}h ` +
-        `${String(minutes).padStart(2, "0")}m ` +
-        `${String(seconds).padStart(2, "0")}s`;
-
+      openingTimer.textContent =
+        "🔥 Ouverture dans " + days + "j " +
+        String(hours).padStart(2, "0") + "h " +
+        String(minutes).padStart(2, "0") + "m " +
+        String(seconds).padStart(2, "0") + "s";
     }
 
 
-    /* =========================================================
-       MESSAGE TEMPORAIRE
-    ========================================================= */
-
+    /* ---------- Message temporaire ---------- */
     let messageTimeout;
 
-
     function showMessage(text) {
-
-      clearTimeout(
-        messageTimeout
-      );
-
-
-      messageDiv.innerText =
-        text;
-
-
-      messageDiv.style.display =
-        "block";
-
-
-      messageTimeout =
-        setTimeout(() => {
-
-          messageDiv.style.display =
-            "none";
-
-        }, 3500);
-
+      clearTimeout(messageTimeout);
+      messageDiv.textContent = text;
+      messageDiv.style.display = "block";
+      messageTimeout = setTimeout(function () {
+        messageDiv.style.display = "none";
+      }, 3500);
     }
 
 
-    /* =========================================================
-       INITIALISATION
-    ========================================================= */
-
+    /* ---------- Initialisation ---------- */
+    applyTexts();
+    renderTeams();
+    renderRecap();
+    updateTimer();
     loadData();
 
-    updateTimer();
-
-
-    /* ---------------------------------------------------------
-       Mise à jour du compteur
-    --------------------------------------------------------- */
-
-    setInterval(
-      updateTimer,
-      1000
-    );
-
-
-    /* ---------------------------------------------------------
-       Actualisation des spots / inscriptions
-    --------------------------------------------------------- */
-
-    setInterval(
-      loadData,
-      5000
-    );
-
+    setInterval(updateTimer, 1000);
+    setInterval(loadData, REFRESH_MS);
   </script>
 
 </body>
