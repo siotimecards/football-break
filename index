@@ -1051,7 +1051,7 @@
        CONFIGURATION
     ========================================================= */
 
-    const ENDPOINT = "COLLER_ICI_URL_WEB_APP_APPS_SCRIPT";
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbway_NsLiT08nDnimPk8Kjcen-KW-TplwJMQ8zDOs3TFJd_Yy7DZcj0rfSRliB0u3xnsg/exec";
 
 
     /* =========================================================
